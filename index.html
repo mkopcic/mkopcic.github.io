@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marijan Kopčić | Lead Laravel &amp; DevOps Engineer</title>
-<meta name="description" content="Lead Laravel & DevOps Engineer from Osijek. 15+ years building production SaaS platforms end-to-end.">
+<title>Marijan Kopčić | Lead Laravel &amp; Backend Engineer, DevOps</title>
+<meta name="description" content="Lead Laravel & Backend Engineer from Osijek. 15+ years building production SaaS platforms end-to-end.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -60,6 +60,8 @@
   h2 { font-family: Manrope, sans-serif; font-size: 1.8rem; font-weight: 700; letter-spacing: -.02em; margin-bottom: 32px; }
   h2 span { color: var(--accent); font-family: "JetBrains Mono", monospace; font-size: 1rem; font-weight: 500; margin-right: 10px; }
 
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
+  .more { margin-top: 20px; font-weight: 600; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; }
   .card { background: linear-gradient(180deg, var(--card), var(--bg-2)); border: 1px solid var(--border); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; transition: border-color .2s, transform .2s; }
   .card:hover { border-color: var(--accent); transform: translateY(-2px); }
@@ -101,8 +103,10 @@
   <div class="wrap">
     <a href="#" class="logo">mkopcic<span>.</span></a>
     <ul>
+      <li><a href="#work">Work</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#stack">Tech stack</a></li>
+      <li><a href="#blog">Blog</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -110,11 +114,12 @@
 
 <header>
   <div class="wrap">
-    <div class="tag">Osijek, Croatia</div>
+    <div class="tag">Open to Lead Roles &amp; Projects</div>
     <h1>Hi, I'm Marijan 👋</h1>
-    <div class="lead">Full-stack developer from Osijek. PHP and Linux lover.</div>
-    <p>Lead Laravel &amp; DevOps Engineer with 15+ years building production SaaS platforms end-to-end — from architecture and code to servers, CI/CD, observability and day-2 operations. Currently maintaining 20+ production applications across 15+ self-managed Hetzner Linux servers.</p>
+    <div class="lead">Lead Laravel &amp; Backend Engineer · Production Engineering &amp; DevOps · Osijek, Croatia</div>
+    <p>Lead Laravel &amp; Backend Engineer with 15+ years building production SaaS platforms end-to-end — from architecture and code to servers, CI/CD, observability and day-2 operations. Currently maintaining 20+ production applications across 15+ self-managed Hetzner Linux servers.</p>
     <p>Lately I spend most of my time on <strong>AI agents and MCP integrations inside Laravel apps</strong>, an open-source Laravel package for <strong>AI/bot protection</strong> (<a href="https://packagist.org/packages/mkopcic/laravel-bot-protection">mkopcic/laravel-bot-protection on Packagist</a>), and Go tooling for VPS / home-lab automation.</p>
+    <p><strong>Open to lead roles &amp; projects.</strong> Looking for a lead Laravel / backend engineer for your team or your next project? Reach me at <a href="mailto:mkopcic@gmail.com">mkopcic@gmail.com</a>.</p>
     <div class="cta">
       <a class="btn btn-primary" href="https://github.com/mkopcic">GitHub</a>
       <a class="btn btn-ghost" href="https://www.linkedin.com/in/marijan-kopcic">LinkedIn</a>
@@ -123,9 +128,35 @@
   </div>
 </header>
 
+<section id="work">
+  <div class="wrap">
+    <h2><span>01</span>Production work</h2>
+    <div class="grid-3">
+      <article class="card">
+        <h3><a href="https://willdienstrad.app/">WDR Cloud Platform</a></h3>
+        <div class="sub">SaaS platform</div>
+        <p>Bike leasing platform covering the full leasing lifecycle: fleet management, document archive, and digital contract signing. Built with Laravel, Livewire, and multi-tenant architecture.</p>
+        <ul class="chips"><li>Laravel</li><li>Livewire</li><li>Multi-Tenant</li></ul>
+      </article>
+      <article class="card">
+        <h3><a href="https://fitapp.cloud/">FitApp SAAS</a></h3>
+        <div class="sub">Multi-tenant SaaS</div>
+        <p>Multi-tenant fitness tracking platform with subdomain architecture. Features workout planning, nutrition tracking, and client management for fitness professionals. Complex RBAC with real-time updates.</p>
+        <ul class="chips"><li>Laravel</li><li>Alpine.js</li><li>PostgreSQL</li></ul>
+      </article>
+      <article class="card">
+        <h3><a href="https://housespilot.com/">Housespilot</a></h3>
+        <div class="sub">Smart home platform</div>
+        <p>Multi-tenant smart home automation platform powered by headless Home Assistant. Controls lighting, HVAC, blinds, security, and irrigation, all from a single app. Designed for both new builds and existing homes with mobile support.</p>
+        <ul class="chips"><li>Laravel</li><li>Home Assistant</li><li>Multi-Tenant</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="projects">
   <div class="wrap">
-    <h2><span>01</span>Pinned projects</h2>
+    <h2><span>02</span>Pinned projects</h2>
     <div class="grid">
 
       <article class="card">
@@ -161,6 +192,13 @@
       </article>
 
       <article class="card">
+        <h3><a href="https://github.com/mkopcic/laravel-demo-mcp">laravel-demo-mcp</a></h3>
+        <div class="sub">MCP server built in Laravel</div>
+        <p>Exposes application data and actions to LLM agents via the Model Context Protocol standard.</p>
+        <ul class="chips"><li>Laravel</li><li>MCP</li><li>AI</li></ul>
+      </article>
+
+      <article class="card">
         <h3><a href="https://github.com/mkopcic/rp-mellon-dev.com">rp-mellon-dev.com</a></h3>
         <div class="sub">Raspberry Pi 4 (2 GB) homelab</div>
         <p>Docker Compose orchestrating nginx (Alpine), Laravel + PHP 8.4, MariaDB 10.11, Redis 7, phpMyAdmin and Portainer. <strong>Cloudflare Tunnel</strong> for HTTPS without port forwarding — zero-trust alternative to VPN/DDNS. Custom systemd <code>vscode-cleanup</code> service that reclaims ~960 MB RAM on boot — resource-conscious engineering on 2 GB hardware.</p>
@@ -178,7 +216,7 @@
 
 <section id="stack">
   <div class="wrap">
-    <h2><span>02</span>Tech stack</h2>
+    <h2><span>03</span>Tech stack</h2>
     <dl class="stack">
       <div class="stack-row"><dt>Backend</dt><dd>Laravel 12/13 · Laravel Rust · Laravel Go · PHP 8.4 · Livewire · Volt · Flux UI · Alpine.js · Inertia.js</dd></div>
       <div class="stack-row"><dt>Frontend</dt><dd>React 19 · Vue.js · TypeScript · Tailwind 4 · shadcn/ui · Tabler · Blade</dd></div>
@@ -196,11 +234,36 @@
   </div>
 </section>
 
+<section id="blog">
+  <div class="wrap">
+    <h2><span>04</span>Latest from the blog</h2>
+    <div class="grid-3">
+      <article class="card">
+        <div class="sub">16 Nov 2026</div>
+        <h3><a href="https://blog.marijankopcic.from.hr/laravel-reverb-in-production-a-process-that-never-stops">Laravel Reverb in Production: A Process That Never Stops</a></h3>
+        <p style="margin-top:10px">Reverb is not a regular PHP request but a long-running process. What that means for Supervisor, the reverse proxy, connection limits and deploys.</p>
+      </article>
+      <article class="card">
+        <div class="sub">16 Nov 2026</div>
+        <h3><a href="https://blog.marijankopcic.from.hr/memory-and-opcache-settings-for-every-laravel-server">Memory and OPcache: Settings That Belong on Every Laravel Server</a></h3>
+        <p style="margin-top:10px">What memory_limit really limits, how to configure OPcache for production, and which Laravel commands belong in every deploy.</p>
+      </article>
+      <article class="card">
+        <div class="sub">16 Nov 2026</div>
+        <h3><a href="https://blog.marijankopcic.from.hr/apache2-or-nginx-for-laravel">Apache2 or Nginx for Laravel</a></h3>
+        <p style="margin-top:10px">How Apache and Nginx handle connections, what .htaccess means for performance, and when each server makes sense for a Laravel application.</p>
+      </article>
+    </div>
+    <p class="more"><a href="https://blog.marijankopcic.from.hr">More posts on blog.marijankopcic.from.hr →</a></p>
+  </div>
+</section>
+
 <section id="contact">
   <div class="wrap">
-    <h2><span>03</span>Where to find me</h2>
+    <h2><span>05</span>Where to find me</h2>
     <ul class="links">
       <li><a href="https://marijankopcic.from.hr"><span class="ic">🌐</span><div>marijankopcic.from.hr<small>Personal site</small></div></a></li>
+      <li><a href="https://blog.marijankopcic.from.hr"><span class="ic">✍️</span><div>blog.marijankopcic.from.hr<small>Blog</small></div></a></li>
       <li><a href="https://www.linkedin.com/in/marijan-kopcic"><span class="ic">💼</span><div>linkedin.com/in/marijan-kopcic<small>LinkedIn</small></div></a></li>
       <li><a href="https://packagist.org/packages/mkopcic/laravel-bot-protection"><span class="ic">📦</span><div>packagist.org/packages/mkopcic<small>Published Composer packages</small></div></a></li>
       <li><a href="mailto:mkopcic@gmail.com"><span class="ic">📧</span><div>mkopcic@gmail.com<small>Email</small></div></a></li>
