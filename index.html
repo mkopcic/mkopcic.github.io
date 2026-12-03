@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marijan Kopčić | Lead Laravel &amp; DevOps Engineer</title>
+<meta name="description" content="Lead Laravel & DevOps Engineer from Osijek. 15+ years building production SaaS platforms end-to-end.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #060e20;
+    --bg-2: #05183c;
+    --card: #031d4b;
+    --border: #2b4680;
+    --text: #dee5ff;
+    --muted: #91aaeb;
+    --indigo: #bdc2ff;
+    --accent: #06b77f;
+    --accent-2: #05a370;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Inter, system-ui, sans-serif;
+    background: radial-gradient(1200px 600px at 80% -10%, #0b2a6b 0%, transparent 60%), var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { font-family: "JetBrains Mono", monospace; font-size: .88em; background: var(--bg-2); border: 1px solid var(--border); padding: .05em .35em; border-radius: 4px; color: var(--indigo); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(6,14,32,.8); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(43,70,128,.5); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  .logo { font-family: Manrope, sans-serif; font-weight: 800; color: var(--text); letter-spacing: -.02em; }
+  .logo span { color: var(--accent); }
+  nav ul { display: flex; gap: 24px; list-style: none; }
+  nav ul a { color: var(--muted); font-size: .92rem; font-weight: 500; }
+  nav ul a:hover { color: var(--text); text-decoration: none; }
+
+  header { padding: 96px 0 72px; }
+  .tag { display: inline-flex; align-items: center; gap: 8px; font-size: .82rem; color: var(--accent); border: 1px solid rgba(6,183,127,.35); background: rgba(6,183,127,.08); padding: 4px 12px; border-radius: 999px; margin-bottom: 24px; }
+  .tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  h1 { font-family: Manrope, sans-serif; font-size: clamp(2.4rem, 6vw, 3.8rem); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; }
+  .lead { font-family: Manrope, sans-serif; font-size: 1.3rem; font-weight: 600; color: var(--indigo); margin: 16px 0 24px; }
+  header p { color: var(--muted); max-width: 720px; margin-bottom: 14px; }
+  header p strong { color: var(--text); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .btn { display: inline-block; padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: .95rem; }
+  .btn-primary { background: var(--accent); color: #001a12; }
+  .btn-primary:hover { background: var(--accent-2); text-decoration: none; }
+  .btn-ghost { border: 1px solid var(--border); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--muted); text-decoration: none; }
+
+  section { padding: 64px 0; border-top: 1px solid rgba(43,70,128,.45); }
+  h2 { font-family: Manrope, sans-serif; font-size: 1.8rem; font-weight: 700; letter-spacing: -.02em; margin-bottom: 32px; }
+  h2 span { color: var(--accent); font-family: "JetBrains Mono", monospace; font-size: 1rem; font-weight: 500; margin-right: 10px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; }
+  .card { background: linear-gradient(180deg, var(--card), var(--bg-2)); border: 1px solid var(--border); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; transition: border-color .2s, transform .2s; }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card h3 { font-family: Manrope, sans-serif; font-size: 1.15rem; font-weight: 700; }
+  .card h3 a { color: var(--text); }
+  .card h3 a:hover { color: var(--accent); text-decoration: none; }
+  .sub { font-size: .85rem; color: var(--indigo); margin: 4px 0 14px; }
+  .card p { color: var(--muted); font-size: .94rem; }
+  .card p strong { color: var(--text); font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .chips li { list-style: none; font-size: .75rem; font-family: "JetBrains Mono", monospace; color: var(--indigo); background: rgba(189,194,255,.08); border: 1px solid rgba(189,194,255,.2); padding: 2px 8px; border-radius: 6px; }
+
+  .stack { background: var(--bg-2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .stack-row { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 12px 24px; border-bottom: 1px solid rgba(43,70,128,.4); font-size: .94rem; }
+  .stack-row:last-child { border-bottom: none; }
+  .stack-row dt { font-family: "JetBrains Mono", monospace; color: var(--accent); font-size: .85rem; padding-top: 2px; }
+  .stack-row dd { color: var(--text); }
+
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; list-style: none; }
+  .links a { display: flex; gap: 14px; align-items: center; padding: 16px 20px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; color: var(--text); }
+  .links a:hover { border-color: var(--accent); text-decoration: none; }
+  .links .ic { font-size: 1.3rem; }
+  .links a div { min-width: 0; overflow-wrap: anywhere; }
+  .links small { display: block; color: var(--muted); font-size: .8rem; }
+
+  footer { border-top: 1px solid rgba(43,70,128,.45); padding: 32px 0 48px; color: var(--muted); font-size: .85rem; }
+
+  @media (max-width: 640px) {
+    nav ul { display: none; }
+    header { padding: 64px 0 48px; }
+    .grid { grid-template-columns: 1fr; }
+    .stack-row { grid-template-columns: 1fr; gap: 2px; padding: 12px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">mkopcic<span>.</span></a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#stack">Tech stack</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="tag">Osijek, Croatia</div>
+    <h1>Hi, I'm Marijan 👋</h1>
+    <div class="lead">Full-stack developer from Osijek. PHP and Linux lover.</div>
+    <p>Lead Laravel &amp; DevOps Engineer with 15+ years building production SaaS platforms end-to-end — from architecture and code to servers, CI/CD, observability and day-2 operations. Currently maintaining 20+ production applications across 15+ self-managed Hetzner Linux servers.</p>
+    <p>Lately I spend most of my time on <strong>AI agents and MCP integrations inside Laravel apps</strong>, an open-source Laravel package for <strong>AI/bot protection</strong> (<a href="https://packagist.org/packages/mkopcic/laravel-bot-protection">mkopcic/laravel-bot-protection on Packagist</a>), and Go tooling for VPS / home-lab automation.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/mkopcic">GitHub</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/marijan-kopcic">LinkedIn</a>
+      <a class="btn btn-ghost" href="mailto:mkopcic@gmail.com">Email me</a>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <h2><span>01</span>Pinned projects</h2>
+    <div class="grid">
+
+      <article class="card">
+        <h3><a href="https://github.com/mkopcic/laravel-bot-protection">laravel-bot-protection</a></h3>
+        <div class="sub">Composer package on <a href="https://packagist.org/packages/mkopcic/laravel-bot-protection">Packagist</a></div>
+        <p>Drop-in middleware that blocks 33+ AI training crawlers, LLM agents and SEO bots (GPTBot, ClaudeBot, PerplexityBot, Bytespider, AhrefsBot, SemrushBot, Scrapy, curl, …) with a single <code>composer require</code>. Adds <code>X-Robots-Tag</code> header, <code>@botProtectionMeta</code> Blade directive, dynamic <code>/robots.txt</code>, <code>BotBlocked</code> event, allow-list IPs, dedicated artisan test command and ready-made Nginx / Apache server stubs. 34 Pest tests, CI matrix across <strong>Laravel 10 / 11 / 12 / 13 × PHP 8.1 – 8.4</strong>.</p>
+      </article>
+
+      <article class="card">
+        <h3><a href="https://github.com/mkopcic/ai-agent-demo">ai-agent-demo</a></h3>
+        <div class="sub">Hrčak — personal knowledge agent</div>
+        <p>Live app on Laravel Cloud built on the new <strong>Laravel AI SDK</strong>. Users save links, documents and images; the AI analyses, categorises and turns them into a per-user vector store. Chat agent answers questions using the user's private knowledge base + web search, streaming responses through an Inertia / React UI.</p>
+        <ul class="chips"><li>Laravel 13</li><li>Laravel AI SDK</li><li>Inertia.js v2</li><li>React 19</li><li>TypeScript</li><li>Tailwind 4</li><li>Fortify</li><li>Reverb / Echo</li><li>Wayfinder</li><li>PostgreSQL</li><li>Pest 4</li><li>Vite</li></ul>
+      </article>
+
+      <article class="card">
+        <h3><a href="https://github.com/mkopcic/vpsctl">vpsctl</a></h3>
+        <div class="sub">Go CLI for managing fleets of VPS servers</div>
+        <p>Cobra-based CLI with parallel SSH exec, TCP ping with latency, system updates (apt/yum/apk), systemd service restarts, SQLite-backed job history, and a <strong>REST API + embedded Web UI</strong> (Servers / Execute / History / API tabs — all served from a single Go binary). SSH auth via key, password or interactive prompt. Friendly error translation for the common sudo / unit-not-found cases.</p>
+      </article>
+
+      <article class="card">
+        <h3><a href="https://github.com/mkopcic/react-intertia-laravel">react-intertia-laravel</a></h3>
+        <div class="sub">Codebase running <a href="https://marijankopcic.from.hr">marijankopcic.from.hr</a></div>
+        <p>Laravel 13 + React 19 + Inertia.js v3 + TypeScript SPA. Fortify 2FA, Wayfinder type-safe routes, shadcn/ui, Tailwind v4. Production SEO/observability stack — schema.org JSON-LD, sitemap, GA4, opcodesio Log Viewer at <code>/log-viewer</code>, custom dark-themed error pages.</p>
+      </article>
+
+      <article class="card">
+        <h3><a href="https://github.com/mkopcic/rp-mellon-dev.com">rp-mellon-dev.com</a></h3>
+        <div class="sub">Raspberry Pi 4 (2 GB) homelab</div>
+        <p>Docker Compose orchestrating nginx (Alpine), Laravel + PHP 8.4, MariaDB 10.11, Redis 7, phpMyAdmin and Portainer. <strong>Cloudflare Tunnel</strong> for HTTPS without port forwarding — zero-trust alternative to VPN/DDNS. Custom systemd <code>vscode-cleanup</code> service that reclaims ~960 MB RAM on boot — resource-conscious engineering on 2 GB hardware.</p>
+      </article>
+
+      <article class="card">
+        <h3><a href="https://github.com/mkopcic/laravel-postgresql-demo">laravel-postgresql-demo</a></h3>
+        <div class="sub">SaaS / admin-panel starter</div>
+        <p>Laravel 12 + PostgreSQL + Tabler 1.4 dashboard framework, hand-integrated (no starter-kit lock-in). Spatie suite (permissions, activity log, media library, backup), Laravel Boost MCP server, AI SDK docs, custom Blade component library.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <h2><span>02</span>Tech stack</h2>
+    <dl class="stack">
+      <div class="stack-row"><dt>Backend</dt><dd>Laravel 12/13 · PHP 8.4 · Livewire · Volt · Flux UI · Alpine.js · Inertia.js</dd></div>
+      <div class="stack-row"><dt>Frontend</dt><dd>React 19 · Vue.js · TypeScript · Tailwind 4 · shadcn/ui · Tabler · Blade</dd></div>
+      <div class="stack-row"><dt>Mobile</dt><dd>Laravel Native (iOS &amp; Android)</dd></div>
+      <div class="stack-row"><dt>Languages</dt><dd>PHP · Go · TypeScript · Bash</dd></div>
+      <div class="stack-row"><dt>DevOps</dt><dd>Linux · Hetzner · Docker · LXC · Proxmox · Nginx · Traefik · Cloudflare Tunnel</dd></div>
+      <div class="stack-row"><dt>Monitoring</dt><dd>Grafana · Prometheus · log aggregation</dd></div>
+      <div class="stack-row"><dt>Databases</dt><dd>MySQL · MariaDB · PostgreSQL · SQLite · Redis</dd></div>
+      <div class="stack-row"><dt>AI</dt><dd>Laravel AI SDK · MCP servers · Laravel Boost · LLM agents · vector stores</dd></div>
+      <div class="stack-row"><dt>Realtime</dt><dd>Laravel Reverb · Echo · WebSockets</dd></div>
+      <div class="stack-row"><dt>Network</dt><dd>MikroTik · WireGuard · iptables · VLAN · Raspberry Pi</dd></div>
+      <div class="stack-row"><dt>Auth/Sec</dt><dd>Laravel Fortify · 2FA · OWASP · bot/AI-crawler protection</dd></div>
+      <div class="stack-row"><dt>Testing</dt><dd>Pest 3 / 4 · PHPUnit · GitHub Actions CI matrices</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2><span>03</span>Where to find me</h2>
+    <ul class="links">
+      <li><a href="https://marijankopcic.from.hr"><span class="ic">🌐</span><div>marijankopcic.from.hr<small>Personal site</small></div></a></li>
+      <li><a href="https://www.linkedin.com/in/marijan-kopcic"><span class="ic">💼</span><div>linkedin.com/in/marijan-kopcic<small>LinkedIn</small></div></a></li>
+      <li><a href="https://packagist.org/packages/mkopcic/laravel-bot-protection"><span class="ic">📦</span><div>packagist.org/packages/mkopcic<small>Published Composer packages</small></div></a></li>
+      <li><a href="mailto:mkopcic@gmail.com"><span class="ic">📧</span><div>mkopcic@gmail.com<small>Email</small></div></a></li>
+      <li><a href="https://mellon.hr"><span class="ic">🏢</span><div>mellon.hr<small>Consultancy</small></div></a></li>
+      <li><a href="https://github.com/mkopcic"><span class="ic">🐙</span><div>github.com/mkopcic<small>GitHub</small></div></a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Building production systems since 2009. Currently exploring how MCP, the Laravel AI SDK and LLM agents reshape Laravel app architecture.</div>
+</footer>
+
+</body>
+</html>
